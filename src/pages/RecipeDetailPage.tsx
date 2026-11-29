@@ -43,15 +43,21 @@ function missingLabel(missing: RecipeCostMissing): string {
 function PlanWithMembers({
   householdId,
   recipeId,
+  servings,
   onAdded,
 }: {
   householdId: string;
   recipeId: string;
+  servings?: number;
   onAdded: (plannedMeal: PlannedMealDto) => void;
 }) {
   // Sem membros (erro ou ainda a carregar) o formulário funciona na mesma, sem participantes.
   const members = useLoad([householdId, "members"], () => getHousehold(householdId).then((h) => h.members)).data ?? [];
-  return <AddToPlanForm householdId={householdId} recipeId={recipeId} members={members} defaultDate={today()} onAdded={onAdded} />;
+  return <AddToPlanForm householdId={householdId} recipeId={recipeId} servings={servings} members={members} defaultDate={today()} onAdded={onAdded} />;
+}
+
+function scaleCost(line: RecipeCostLineDto | undefined, factor: number): RecipeCostLineDto | undefined {
+  return line && line.cost !== null ? { ...line, cost: line.cost * factor } : line;
 }
 
 /** O custo de um ingrediente e o produto por onde se calculou; sem preço, a razão. */
@@ -79,6 +85,11 @@ function sourceHost(url: string): string {
     return tr().recipe.sourceSite;
   }
 }
+
+/** "q.b.", "qb", "q. b." na linha original: a quantidade é nominal e não se multiplica. */
+const nominalPattern = /(?<![\p{L}\p{N}_])q\.?\s?b\.?(?![\p{L}\p{N}_])/iu;
+
+const maxServings = 50;
 
 /** "45 min", "1 h", "1 h 20 min". */
 function duration(minutes: number): string {
@@ -112,6 +123,8 @@ function RecipeDetail({ id }: { id: string }) {
   const [listBusy, setListBusy] = useState(false);
   const [listError, setListError] = useState<string | null>(null);
   const [task, setTask] = useState<Task>(null);
+  // Doses escolhidas neste ecrã; null = as da receita.
+  const [chosenServings, setChosenServings] = useState<number | null>(null);
   // Riscar ingredientes enquanto se cozinha; não sai deste ecrã.
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
 
@@ -127,6 +140,15 @@ function RecipeDetail({ id }: { id: string }) {
       </div>
     );
   if (!recipe) return <PageSkeleton />;
+
+  const servings = chosenServings ?? recipe.servings;
+  const scaled = servings !== recipe.servings;
+  const factor = scaled ? servings / recipe.servings : 1;
+
+  function changeServings(next: number) {
+    setChosenServings(Math.min(maxServings, Math.max(1, next)));
+    setListResult(null);
+  }
 
   const ingredients = recipe.ingredients.slice().sort((a, b) => a.sortOrder - b.sortOrder);
   const steps = recipe.steps.slice().sort((a, b) => a.stepNumber - b.stepNumber);
@@ -157,9 +179,13 @@ function RecipeDetail({ id }: { id: string }) {
       const open = await listShoppingLists(householdId, ShoppingListStatus.Open, 1, 1);
       const target = open.items[0] ?? null;
       const listId = target ? target.shoppingListId : (await createShoppingList(householdId, tr().recipe.defaultListName)).shoppingListId;
-      const before = target ? (await getShoppingList(householdId, listId)).items.length : 0;
-      const list = await addItemsFromRecipe(householdId, listId, recipe.recipeId, true);
-      setListResult({ listId, name: list.name, added: list.items.length - before });
+      const before = new Map(
+        (target ? (await getShoppingList(householdId, listId)).items : []).map((item) => [item.shoppingListItemId, item.quantity.amount]),
+      );
+      const list = await addItemsFromRecipe(householdId, listId, recipe.recipeId, true, chosenServings ?? undefined);
+      // Conta também as linhas que já existiam e somaram.
+      const changed = list.items.filter((item) => before.get(item.shoppingListItemId) !== item.quantity.amount).length;
+      setListResult({ listId, name: list.name, added: changed });
     } catch (err) {
       setListError(describeError(err, { "invalid-state-transition": tr().ui.sendToList.listClosed }));
     } finally {
@@ -311,7 +337,7 @@ function RecipeDetail({ id }: { id: string }) {
               >
                 {(household) => (
                   <>
-                    <PlanWithMembers householdId={household.householdId} recipeId={recipe.recipeId} onAdded={setAdded} />
+                    <PlanWithMembers householdId={household.householdId} recipeId={recipe.recipeId} servings={chosenServings ?? undefined} onAdded={setAdded} />
                     {added && (
                       <p className="notice">
                         {tr().recipe.addedOn(longDate(added.date))}{" "}
@@ -330,9 +356,17 @@ function RecipeDetail({ id }: { id: string }) {
         <section className="panel recipe-ingredients" aria-labelledby="recipe-ingredients-title">
           <div className="recipe-section-head">
             <h2 id="recipe-ingredients-title">{tr().recipe.ingredients}</h2>
-            <span className="muted">
-              {tr().recipe.portions(recipe.servings)}
-            </span>
+            <div className="servings-stepper">
+              <button type="button" aria-label={tr().recipe.fewerPortions} disabled={servings <= 1} onClick={() => changeServings(servings - 1)}>
+                −
+              </button>
+              <span className="muted" aria-live="polite">
+                {tr().recipe.portions(servings)}
+              </span>
+              <button type="button" aria-label={tr().recipe.morePortions} disabled={servings >= maxServings} onClick={() => changeServings(servings + 1)}>
+                +
+              </button>
+            </div>
           </div>
           {ingredients.length === 0 ? (
             <p className="muted">{tr().recipe.noIngredients}</p>
@@ -340,22 +374,25 @@ function RecipeDetail({ id }: { id: string }) {
             <ul className="ingredient-checklist">
               {ingredients.map((ingredient) => {
                 const done = checked.has(ingredient.recipeIngredientId);
+                const nominal = ingredient.notes !== null && nominalPattern.test(ingredient.notes);
+                // Com outras doses, a linha original ("2 cebolas") deixa de valer: mostra-se a quantidade calculada.
+                const original = ingredient.notes !== null && (!scaled || nominal) ? ingredient.notes : null;
                 return (
                   <li key={ingredient.recipeIngredientId} className={done ? "is-done" : undefined}>
                     <label>
                       <input type="checkbox" checked={done} onChange={() => toggleIngredient(ingredient.recipeIngredientId)} />
                       {/* notes é a linha original da receita, quando a Api a guardou: substitui o resto. */}
-                      <span className="ingredient-name">
-                        {ingredient.notes ?? ingredient.ingredientName}
+                      <span className="ingredient-name" title={original === null ? (ingredient.notes ?? undefined) : undefined}>
+                        {original ?? ingredient.ingredientName}
                         {ingredient.isOptional && <span className="muted">{tr().recipe.optional}</span>}
                       </span>
-                      {!ingredient.notes && (
+                      {original === null && (
                         <span className="qty">
-                          {quantityFormat.format(ingredient.quantity.amount)} {measurementUnitLabels[ingredient.quantity.unit]}
+                          {quantityFormat.format(ingredient.quantity.amount * factor)} {measurementUnitLabels[ingredient.quantity.unit]}
                         </span>
                       )}
                     </label>
-                    <IngredientCost line={costByLine.get(ingredient.recipeIngredientId)} />
+                    <IngredientCost line={scaleCost(costByLine.get(ingredient.recipeIngredientId), factor)} />
                   </li>
                 );
               })}
@@ -372,7 +409,7 @@ function RecipeDetail({ id }: { id: string }) {
                 tr().recipes.noPrice
               ) : (
                 <>
-                  <strong>{tr().recipes.expectedTotal(money.format(cost.total), cost.servings)}</strong>
+                  <strong>{tr().recipes.expectedTotal(money.format(cost.total * factor), scaled ? servings : cost.servings)}</strong>
                   {cost.pricedIngredientCount < cost.ingredientCount &&
                     ` · ${tr().recipes.pricedOf(cost.pricedIngredientCount, cost.ingredientCount)}`}
                   {". "}

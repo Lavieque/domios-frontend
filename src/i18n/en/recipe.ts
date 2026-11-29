@@ -29,6 +29,8 @@ export const recipe: Dict["recipe"] = {
   noIngredients: "No ingredients recorded.",
   optional: " (optional)",
   uncheckAll: "Uncheck all",
+  fewerPortions: "One serving fewer",
+  morePortions: "One serving more",
   method: "Method",
   steps: (n) => (n === 1 ? "1 step" : `${n} steps`),
   noSteps: "No steps recorded.",

@@ -8,6 +8,8 @@ import { tr } from "../i18n";
 interface Props {
   householdId: string;
   recipeId: string;
+  /** Doses escolhidas na receita; sem elas valem as da receita. */
+  servings?: number;
   defaultDate: IsoDate;
   defaultMealType?: MealType;
   /** Os membros da casa: escolhe-se quem come, todos marcados ao abrir. Sem eles, a refeição fica sem participantes. */
@@ -16,7 +18,7 @@ interface Props {
 }
 
 /** Dia + refeição para pôr uma receita no plano (POST .../planned-meals). */
-export function AddToPlanForm({ householdId, recipeId, defaultDate, defaultMealType = MealType.Dinner, members = [], onAdded }: Props) {
+export function AddToPlanForm({ householdId, recipeId, servings, defaultDate, defaultMealType = MealType.Dinner, members = [], onAdded }: Props) {
   const [date, setDate] = useState(defaultDate);
   const [mealType, setMealType] = useState<MealType>(defaultMealType);
   // null: ainda ninguém mexeu, vale "todos" (os membros podem chegar depois do formulário).
@@ -34,7 +36,7 @@ export function AddToPlanForm({ householdId, recipeId, defaultDate, defaultMealT
     setError(null);
     setSubmitting(true);
     try {
-      onAdded(await createPlannedMeal(householdId, { date, mealType, recipeId, participantMemberIds: participants }));
+      onAdded(await createPlannedMeal(householdId, { date, mealType, recipeId, servings, participantMemberIds: participants }));
     } catch (err) {
       setError(describeError(err, { "forbidden-recipe-scope": tr().ui.addToPlan.forbidden }));
     } finally {

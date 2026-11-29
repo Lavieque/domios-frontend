@@ -37,6 +37,8 @@ export interface ShoppingListItemDto {
   productId: string | null;
   ingredientId: string | null;
   sourceRecipeId: string | null;
+  /** Todas as receitas que puseram quantidade na linha (adenda 2026-11-29). */
+  sourceRecipes?: { recipeId: string; title: string }[] | null;
   quantity: QuantityDto;
   isPurchased: boolean;
   purchasedAt: string | null;

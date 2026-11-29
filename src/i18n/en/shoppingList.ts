@@ -48,6 +48,7 @@ export const shoppingList: Dict["shoppingList"] = {
   others: "Other",
   buyPackages: (count, size) => `buy ${count} × ${size}`,
   inPantry: "In pantry",
+  forRecipes: "For:",
   plannedHereHint: "Planned to buy at this store, not the list's",
   at: (store) => `at ${store}`,
   boughtElsewhereHint: "Bought at a store other than the planned one",

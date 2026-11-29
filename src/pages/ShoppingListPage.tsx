@@ -309,7 +309,7 @@ function ShoppingList({ household, listId }: { household: CallerHouseholdDto; li
               ) : (
                 <PendingItems
                   items={pending}
-                  groups={categories && (products.size > 0 || !pending.some((item) => item.productId)) ? groupByTopCategory(pending, products, categories) : null}
+                  groups={categories && (products.size > 0 || !pending.some((item) => item.productId)) ? groupByTopCategory(pending, products, categories, (item) => item.productId ?? packaging.get(item.shoppingListItemId)?.productId) : null}
                   open={open}
                   cheapest={cheapestByItem}
                   planned={plannedElsewhere}
@@ -327,8 +327,11 @@ function ShoppingList({ household, listId }: { household: CallerHouseholdDto; li
                 />
               )}
               {purchased.length > 0 && (
-                <>
-                  <h2>{tr().shoppingList.bought(purchased.length)}</h2>
+                // Fechada por omissão: o que já se comprou sai da vista, mas desmarca-se aqui.
+                <details className="bought-section">
+                  <summary>
+                    <h2>{tr().shoppingList.bought(purchased.length)}</h2>
+                  </summary>
                   <PurchasedTotal items={purchased} />
                   {list.plan && <PlanSummary plan={list.plan} />}
                   <ItemList
@@ -363,7 +366,7 @@ function ShoppingList({ household, listId }: { household: CallerHouseholdDto; li
                           }
                     }
                   />
-                </>
+                </details>
               )}
             </>
           )}
@@ -787,6 +790,7 @@ function ItemList({
                 )}
               </span>
             )}
+            <span className="item-text">
             <button
               type="button"
               className="item-name"
@@ -799,6 +803,18 @@ function ItemList({
             >
               <span className="meal-title" title={item.label}>{item.label}</span>
             </button>
+              {!!item.sourceRecipes?.length && (
+                <span className="item-recipes" title={item.sourceRecipes.map((r) => r.title).join(", ")}>
+                  {tr().shoppingList.forRecipes}{" "}
+                  {item.sourceRecipes.map((recipe, index) => (
+                    <span key={recipe.recipeId}>
+                      {index > 0 && ", "}
+                      <Link to={`/receitas/${recipe.recipeId}`}>{recipe.title}</Link>
+                    </span>
+                  ))}
+                </span>
+              )}
+            </span>
           </label>
           <span className="muted">
             {quantityFormat.format(item.quantity.amount)} {measurementUnitLabels[item.quantity.unit]}

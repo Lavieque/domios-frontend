@@ -47,6 +47,11 @@ describe("grupos da lista de compras", () => {
     ]);
   });
 
+  it("numa linha só com ingrediente usa o produto da embalagem", () => {
+    const groups = groupByTopCategory([item("cebola")], products, categories, () => "p-arroz");
+    expect(groups.map((g) => g.name)).toEqual(["Arroz"]);
+  });
+
   it("põe em Outros, no fim, os itens sem produto e os de produto desconhecido", () => {
     const groups = groupByTopCategory(
       [item("sal"), item("perdido", "p-nenhum"), item("arroz", "p-arroz")],

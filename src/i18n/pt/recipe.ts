@@ -27,6 +27,8 @@ export const recipe = {
   seeWeek: "Ver o plano dessa semana",
   ingredients: "Ingredientes",
   portions: (n: number): string => (n === 1 ? "1 porção" : `${n} porções`),
+  fewerPortions: "Menos uma porção",
+  morePortions: "Mais uma porção",
   noIngredients: "Sem ingredientes registados.",
   optional: " (opcional)",
   uncheckAll: "Desmarcar todos",

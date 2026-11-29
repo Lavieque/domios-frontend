@@ -50,6 +50,7 @@ export const shoppingList = {
   others: "Outros",
   buyPackages: (count: number, size: string): string => `comprar ${count} × ${size}`,
   inPantry: "Na despensa",
+  forRecipes: "Para:",
   plannedHereHint: "Planeado comprar nesta loja, não na da lista",
   at: (store: string): string => `no ${store}`,
   boughtElsewhereHint: "Comprado noutra loja que não a do plano",

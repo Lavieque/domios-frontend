@@ -252,6 +252,7 @@ function listItemDto(list: ShoppingList, item: ListItem) {
     productId: item.productId,
     ingredientId: item.ingredientId,
     sourceRecipeId: item.sourceRecipeId,
+    sourceRecipes: item.sourceRecipeId && recipeById.has(item.sourceRecipeId) ? [{ recipeId: item.sourceRecipeId, title: tx(recipeById.get(item.sourceRecipeId)!.title) }] : [],
     quantity: item.quantity,
     isPurchased: item.isPurchased,
     purchasedAt: item.purchasedAt,

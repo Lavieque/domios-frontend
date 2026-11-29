@@ -8213,3 +8213,61 @@ a.price-row:focus-visible .label-name {
 .recipe-cost-note {
   margin-top: 1rem;
 }
+
+/* Nome do item com a(s) receita(s) por baixo. */
+.item-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item-text > .item-name {
+  flex: none;
+}
+
+.item-recipes {
+  font-size: 12px;
+  line-height: 1.4;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+.item-recipes a {
+  color: inherit;
+}
+
+/* Comprados: secção recolhida. */
+.bought-section > summary {
+  cursor: pointer;
+}
+
+.bought-section > summary > h2 {
+  display: inline-block;
+  margin-left: 0.25rem;
+}
+
+/* Escolha das doses na receita. */
+.servings-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.servings-stepper button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.servings-stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

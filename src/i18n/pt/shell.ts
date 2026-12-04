@@ -31,6 +31,8 @@ export const shell = {
   guestNav: "Conta",
   footerTagline: "DomiOS · A casa, em harmonia",
   footerPrices: "Preços observados nas lojas acompanhadas",
+  footerImages:
+    "Marcas e imagens pertencem aos seus titulares. Algumas imagens de produtos vêm do Open Food Facts (CC BY-SA 3.0).",
   mainNav: "Principal",
   menu: "Menu",
   showRail: "Mostrar menu lateral",

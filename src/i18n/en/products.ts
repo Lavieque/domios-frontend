@@ -19,6 +19,7 @@ export const products: Dict["products"] = {
   discontinued: "Discontinued",
   readingHistory: "Reading history…",
   noBrand: "No brand",
+  imageCredit: "Image:",
   stores: (n) => ` · ${n} stores`,
   seeDetail: "See price details →",
   back: "Back",

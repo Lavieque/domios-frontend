@@ -33,6 +33,8 @@ export const shell: Dict["shell"] = {
   guestNav: "Account",
   footerTagline: "DomiOS · Home, in harmony",
   footerPrices: "Prices observed at the stores we follow",
+  footerImages:
+    "Brands and images belong to their owners. Some product images come from Open Food Facts (CC BY-SA 3.0).",
   mainNav: "Main",
   menu: "Menu",
   showRail: "Show side menu",

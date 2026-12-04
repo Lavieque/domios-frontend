@@ -331,7 +331,7 @@ function ProductLabel({ product, top }: { product: ProductDto; index: number; to
       to={`/produtos/${product.productId}`}
       band={band}
       className="product-row"
-      media={product.imageUrl ? <ProductThumb src={product.imageUrl} /> : undefined}
+      media={<ProductThumb src={product.imageUrl} name={product.name} />}
     >
       <div className="label-name">{product.name}</div>
       <div className="label-meta">

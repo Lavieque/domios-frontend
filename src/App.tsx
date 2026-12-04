@@ -221,6 +221,7 @@ function App() {
       <footer className="app-footer">
         <span>{t.shell.footerTagline}</span>
         <span>{t.shell.footerPrices}</span>
+        <span>{t.shell.footerImages}</span>
       </footer>
       </div>
       {/* No telemóvel a navegação fica em baixo, ao alcance do polegar. */}

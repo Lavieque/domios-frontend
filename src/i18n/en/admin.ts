@@ -1,0 +1,26 @@
+export const admin = {
+  title: "Administration",
+  subtitle: "Who may browse the product catalog and see the stores' pictures.",
+  searchLabel: "Search by email",
+  searchPlaceholder: "an email, or part of one",
+  empty: "No account found.",
+  emptyHint: "Type part of an email to search.",
+  columns: { email: "Account", flags: "State", action: "Catalog" },
+  platformAdmin: "Administrator",
+  disabled: "Disabled",
+  unverified: "Email not verified",
+  neverLoggedIn: "Never signed in",
+  lastLogin: (when: string) => `Last signed in on ${when}`,
+  viewer: "Sees the catalog",
+  notViewer: "Does not see the catalog",
+  changeFailed: "The access could not be changed. Try again.",
+  grant: "Give access",
+  revoke: "Take access away",
+  granting: "Giving…",
+  revoking: "Taking away…",
+  adminAlways: "Administrators always see the catalog.",
+  tokenNotice:
+    "The permission goes into the access token: giving it only takes effect when the person signs in again. Taking it away ends their sessions at once.",
+  privateUseWarning:
+    "The more accounts have access, the weaker the private-use argument for the stores' pictures. Only give it to people you know.",
+};

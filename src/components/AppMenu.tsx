@@ -49,6 +49,17 @@ const accountLinks: MenuLink[] = [
   { to: "/conta", id: "settings", icon: "M4 6h16 M4 12h16 M4 18h16 M8 4v4 M16 10v4 M10 16v4" },
 ];
 
+/** Só para administradores da plataforma; a Api responde 403 a todos os outros. */
+const adminLink: MenuLink = {
+  to: "/administracao",
+  id: "administration",
+  icon: "M12 3l7 4v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V7z M9.5 12l1.8 1.8L15 10",
+};
+
+function visibleAccountLinks(isPlatformAdmin: boolean): MenuLink[] {
+  return isPlatformAdmin ? [...accountLinks, adminLink] : accountLinks;
+}
+
 const tabIcons: Record<string, ReactNode> = {
   "/": (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -104,7 +115,13 @@ export function AppRail({ brand }: { brand: ReactNode }) {
       <p className="rail-tagline">{t.common.tagline}</p>
       <nav className="rail-nav" aria-label={t.shell.mainNav}>
         <RailGroup links={[...mainLinks, ...kitchenLinks.slice(0, 3)]} />
-        <RailGroup links={[kitchenLinks[3], ...visiblePriceLinks(session?.isCatalogViewer === true), ...accountLinks]} />
+        <RailGroup
+          links={[
+            kitchenLinks[3],
+            ...visiblePriceLinks(session?.isCatalogViewer === true),
+            ...visibleAccountLinks(session?.isPlatformAdmin === true),
+          ]}
+        />
       </nav>
       {session && (
         <NavLink to="/conta" className="rail-user">

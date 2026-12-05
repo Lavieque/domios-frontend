@@ -1,0 +1,26 @@
+export const admin = {
+  title: "Administração",
+  subtitle: "Quem pode ver o catálogo de artigos e as fotografias das lojas.",
+  searchLabel: "Procurar por email",
+  searchPlaceholder: "email ou parte dele",
+  empty: "Nenhuma conta encontrada.",
+  emptyHint: "Escreva parte de um email para procurar.",
+  columns: { email: "Conta", flags: "Estado", action: "Catálogo" },
+  platformAdmin: "Administrador",
+  disabled: "Desativada",
+  unverified: "Email não verificado",
+  neverLoggedIn: "Nunca entrou",
+  lastLogin: (when: string) => `Última entrada a ${when}`,
+  viewer: "Vê o catálogo",
+  notViewer: "Não vê o catálogo",
+  changeFailed: "Não foi possível mudar o acesso. Tente outra vez.",
+  grant: "Dar acesso",
+  revoke: "Retirar acesso",
+  granting: "A dar…",
+  revoking: "A retirar…",
+  adminAlways: "Os administradores vêem sempre o catálogo.",
+  tokenNotice:
+    "A permissão entra no token de acesso: dar só faz efeito quando a pessoa voltar a entrar. Retirar termina as sessões dela de imediato.",
+  privateUseWarning:
+    "Quanto mais contas tiverem acesso, mais fraco fica o argumento de uso privado das fotografias das lojas. Dê-o só a quem conhece.",
+};

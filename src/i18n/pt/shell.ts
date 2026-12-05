@@ -59,6 +59,7 @@ export const shell = {
     recipes: { label: "Receitas", hint: "Para escolher" },
     templates: { label: "Ementas", hint: "Semanas prontas" },
     nutrition: { label: "Nutrição", hint: "O que se come" },
+    administration: { label: "Administração", hint: "Quem vê o catálogo" },
     products: { label: "Produtos", hint: "Produtos nas lojas" },
     promotions: { label: "Promoções", hint: "Descontos em vigor" },
     stores: { label: "Lojas perto", hint: "E quanto custa ir" },

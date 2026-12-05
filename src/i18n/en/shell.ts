@@ -61,6 +61,7 @@ export const shell: Dict["shell"] = {
     recipes: { label: "Recipes", hint: "To choose from" },
     templates: { label: "Menus", hint: "Ready-made weeks" },
     nutrition: { label: "Nutrition", hint: "What you eat" },
+    administration: { label: "Administration", hint: "Who sees the catalog" },
     products: { label: "Products", hint: "Products in stores" },
     promotions: { label: "Promotions", hint: "Current discounts" },
     stores: { label: "Nearby stores", hint: "And what it costs to go" },

@@ -11,6 +11,11 @@ export interface LoginResultDto {
   refreshToken: string;
   refreshTokenExpiresAt: string;
   emailVerified: boolean;
+  /**
+   * Pode passear pelo catálogo e ver as fotos das lojas. Só serve para esconder o que daria 403: quem decide
+   * é a Api, pela claim do token (DomiOS_Plano_Legal_Publico.md, secção 2.2).
+   */
+  isCatalogViewer?: boolean;
 }
 
 export const PASSWORD_MIN_LENGTH = 8;

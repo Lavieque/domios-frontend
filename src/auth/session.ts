@@ -20,6 +20,8 @@ export interface Session {
   refreshToken: string;
   refreshTokenExpiresAt: string;
   emailVerified: boolean;
+  /** Pode passear pelo catálogo e ver as fotos das lojas. Só esconde a interface; quem decide é a Api. */
+  isCatalogViewer: boolean;
 }
 
 export interface SessionStoreDeps {
@@ -164,6 +166,7 @@ function fromLoginResult(result: LoginResultDto, email: string): Session {
     refreshToken: result.refreshToken,
     refreshTokenExpiresAt: result.refreshTokenExpiresAt,
     emailVerified: result.emailVerified,
+    isCatalogViewer: result.isCatalogViewer === true,
   };
 }
 

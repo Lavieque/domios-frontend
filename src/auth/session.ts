@@ -166,7 +166,9 @@ function fromLoginResult(result: LoginResultDto, email: string): Session {
     refreshToken: result.refreshToken,
     refreshTokenExpiresAt: result.refreshTokenExpiresAt,
     emailVerified: result.emailVerified,
-    isCatalogViewer: result.isCatalogViewer === true,
+    // Ser administrador implica ver o catálogo, como na Api (CatalogViewer.IsViewer): sem isto, um
+    // administrador sem a flag perdia a entrada do catálogo no menu embora a Api o deixasse entrar.
+    isCatalogViewer: result.isCatalogViewer === true || result.isPlatformAdmin === true,
   };
 }
 

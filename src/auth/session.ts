@@ -22,8 +22,6 @@ export interface Session {
   emailVerified: boolean;
   /** Pode passear pelo catálogo e ver as fotos das lojas. Só esconde a interface; quem decide é a Api. */
   isCatalogViewer: boolean;
-  /** Administrador da plataforma. Conta como visualizador do catálogo por implicação. */
-  isPlatformAdmin: boolean;
 }
 
 export interface SessionStoreDeps {
@@ -168,9 +166,7 @@ function fromLoginResult(result: LoginResultDto, email: string): Session {
     refreshToken: result.refreshToken,
     refreshTokenExpiresAt: result.refreshTokenExpiresAt,
     emailVerified: result.emailVerified,
-    isPlatformAdmin: result.isPlatformAdmin === true,
-    // Ser administrador implica ver o catálogo, como na Api (CatalogViewer.IsViewer).
-    isCatalogViewer: result.isCatalogViewer === true || result.isPlatformAdmin === true,
+    isCatalogViewer: result.isCatalogViewer === true,
   };
 }
 

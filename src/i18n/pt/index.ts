@@ -1,4 +1,3 @@
-import * as admin from "./admin";
 import * as enums from "./enums";
 import * as pages1 from "./pages1";
 import * as pages2 from "./pages2";
@@ -17,4 +16,4 @@ import * as shell from "./shell";
 import * as today from "./today";
 import * as ui from "./ui";
 
-export const pt = { ...admin, ...shell, ...enums, ...ui, ...shoppingList, ...householdPage, ...prefs, ...nutrition, ...templateDetail, ...addPantry, ...pantry, ...recipe, ...plan, ...today, ...products, ...pages3, ...pages1, ...pages2 };
+export const pt = { ...shell, ...enums, ...ui, ...shoppingList, ...householdPage, ...prefs, ...nutrition, ...templateDetail, ...addPantry, ...pantry, ...recipe, ...plan, ...today, ...products, ...pages3, ...pages1, ...pages2 };

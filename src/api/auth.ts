@@ -16,8 +16,6 @@ export interface LoginResultDto {
    * é a Api, pela claim do token (DomiOS_Plano_Legal_Publico.md, secção 2.2).
    */
   isCatalogViewer?: boolean;
-  /** Administrador da plataforma. Conta como visualizador do catálogo por implicação. */
-  isPlatformAdmin?: boolean;
 }
 
 export const PASSWORD_MIN_LENGTH = 8;

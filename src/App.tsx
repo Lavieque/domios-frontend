@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { RequireAuth } from "./auth/RequireAuth";
 import { RequireCatalogViewer } from "./auth/RequireCatalogViewer";
-import { RequirePlatformAdmin } from "./auth/RequirePlatformAdmin";
 import { useSession } from "./auth/useSession";
 import { AppRail, AppTabBar } from "./components/AppMenu";
 import { EditorialBar } from "./components/EditorialBar";
@@ -38,7 +37,6 @@ const pageLoaders = {
   PantryPage: () => import("./pages/PantryPage").then((m) => ({ default: m.PantryPage })),
   PlanPage: () => import("./pages/PlanPage").then((m) => ({ default: m.PlanPage })),
   NutritionPage: () => import("./pages/NutritionPage").then((m) => ({ default: m.NutritionPage })),
-  AdminUsersPage: () => import("./pages/AdminUsersPage").then((m) => ({ default: m.AdminUsersPage })),
   ProductsPage: () => import("./pages/ProductsPage").then((m) => ({ default: m.ProductsPage })),
   ProductDetailPage: () => import("./pages/ProductDetailPage").then((m) => ({ default: m.ProductDetailPage })),
   PromotionsPage: () => import("./pages/PromotionsPage").then((m) => ({ default: m.PromotionsPage })),
@@ -67,7 +65,6 @@ const MealPlanTemplatesPage = lazy(pageLoaders.MealPlanTemplatesPage);
 const PantryPage = lazy(pageLoaders.PantryPage);
 const PlanPage = lazy(pageLoaders.PlanPage);
 const NutritionPage = lazy(pageLoaders.NutritionPage);
-const AdminUsersPage = lazy(pageLoaders.AdminUsersPage);
 const ProductsPage = lazy(pageLoaders.ProductsPage);
 const ProductDetailPage = lazy(pageLoaders.ProductDetailPage);
 const PromotionsPage = lazy(pageLoaders.PromotionsPage);
@@ -188,10 +185,6 @@ function App() {
           {/* Nada do DomiOS é visível sem sessão, catálogos incluídos. */}
           <Route element={<RequireAuth />}>
             <Route path="/" element={<OverviewPage />} />
-            {/* A administração da plataforma: dar e retirar a flag do catálogo. */}
-            <Route element={<RequirePlatformAdmin />}>
-              <Route path="/administracao" element={<AdminUsersPage />} />
-            </Route>
             {/* O catálogo navegável é só de quem tem a flag; a Api responde 403 aos outros. */}
             <Route element={<RequireCatalogViewer />}>
               <Route path="/produtos" element={<ProductsPage />} />

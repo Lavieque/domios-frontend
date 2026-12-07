@@ -1,5 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { RequestOptions } from "../api/http";
 import { loadProducts, resetProductsCache } from "./useProducts";
+
+// As leituras do catálogo levam o token; aqui uma sessão qualquer.
+vi.mock("../auth/sessionStore", async () => {
+  const { send } = await import("../api/http");
+  return {
+    authedRequest: (path: string, options: RequestOptions = {}) => send(path, { ...options, accessToken: "token" }),
+  };
+});
 
 function product(id: string) {
   return { productId: id, name: `Produto ${id}` };

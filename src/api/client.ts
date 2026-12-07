@@ -19,10 +19,14 @@ import {
   type RecipeDto,
   type RecipeSummaryDto,
 } from "./types";
-import { send, type QueryParams } from "./http";
+import type { QueryParams } from "./http";
 
-function get<T>(path: string, params: QueryParams = {}): Promise<T> {
-  return send<T>(path, { params });
+// Com o token: desde DomiOS_Plano_Legal_Publico.md (secção 2.2) a Api responde 401
+// `catalog-sign-in-required` a uma leitura do catálogo sem sessão. A sessão só se importa no
+// pedido, porque lê o localStorage ao carregar e este módulo também é importado fora do browser.
+async function get<T>(path: string, params: QueryParams = {}): Promise<T> {
+  const { authedRequest } = await import("../auth/sessionStore");
+  return authedRequest<T>(path, { params });
 }
 
 /** `groceryOnly` tira os produtos de categorias que não são de supermercado. */

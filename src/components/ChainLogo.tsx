@@ -1,17 +1,9 @@
-import { useState } from "react";
-
 /**
- * Logótipos das cadeias acompanhadas, guardados em public/chains (Wikimedia Commons, a partir do
- * Wikidata de cada cadeia). Uma cadeia sem logótipo, ou cuja imagem falhe, fica com um selo com as
- * iniciais na cor da marca.
+ * A cadeia mostra-se pelo nome, em texto, na cor da marca. Os logótipos já não se usam (DomiOS_Plano_Imagens.md,
+ * decisão de 2026-12-03): só a cor, nunca a forma nem a tipografia de um logótipo. A cor das cadeias acompanhadas
+ * está aqui; uma cadeia sem cor conhecida fica no verde da casa. `brandColor` ("#RRGGBB") vem da Api quando o
+ * chamador a tem.
  */
-const logos: Record<string, string> = {
-  auchan: "/chains/auchan.svg",
-  continente: "/chains/continente.svg",
-  lidl: "/chains/lidl.svg",
-  "pingo doce": "/chains/pingo-doce.png",
-};
-
 const brandColors: Record<string, string> = {
   auchan: "#e2001a",
   continente: "#e31e24",
@@ -26,26 +18,22 @@ function key(chainName: string): string {
   return chainName.trim().toLowerCase();
 }
 
-function initials(chainName: string): string {
-  const words = chainName.trim().split(/\s+/);
-  return (words.length > 1 ? words[0][0] + words[1][0] : chainName.slice(0, 2)).toUpperCase();
-}
-
-export function ChainLogo({ chainName, size = "md" }: { chainName: string; size?: "sm" | "md" }) {
-  const [failed, setFailed] = useState(false);
-  const src = logos[key(chainName)];
-  const className = `chain-logo chain-logo-${size}`;
-
-  if (src && !failed) {
-    return (
-      <span className={className}>
-        <img src={src} alt="" onError={() => setFailed(true)} />
-      </span>
-    );
-  }
+export function ChainLogo({
+  chainName,
+  size = "md",
+  brandColor,
+}: {
+  chainName: string;
+  size?: "sm" | "md";
+  brandColor?: string | null;
+}) {
   return (
-    <span className={`${className} is-initials`} style={{ background: brandColors[key(chainName)] ?? "#3d5a48" }} aria-hidden="true">
-      {initials(chainName)}
+    <span
+      className={`chain-logo chain-logo-${size} is-name`}
+      style={{ background: brandColor ?? brandColors[key(chainName)] ?? "#3d5a48" }}
+      title={chainName}
+    >
+      {chainName}
     </span>
   );
 }

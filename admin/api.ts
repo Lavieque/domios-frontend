@@ -59,6 +59,8 @@ export interface AdminUser {
   isDisabled: boolean;
   createdAt: string;
   lastLoginAt: string | null;
+  /** Pode passear pelo catálogo e ver as fotografias das lojas (DomiOS_Plano_Legal_Publico.md, secção 2.2). */
+  isCatalogViewer: boolean;
 }
 
 export interface AuditEntry {
@@ -425,6 +427,9 @@ export const admin = {
   disable: (id: string) => authed<AdminUser>(`/admin/users/${id}/disable`, "POST"),
   enable: (id: string) => authed<AdminUser>(`/admin/users/${id}/enable`, "POST"),
   revokeSessions: (id: string) => authed<void>(`/admin/users/${id}/revoke-sessions`, "POST"),
+  // A claim vive no access token: dar só pega no próximo login da pessoa, e retirar revoga-lhe as sessões.
+  setCatalogViewer: (id: string, isViewer: boolean) =>
+    authed<AdminUser>(`/admin/users/${id}/catalog-viewer`, isViewer ? "POST" : "DELETE"),
   households: (search: string, page: number) =>
     authed<Paged<HouseholdRow>>(`/admin/households${qs({ search, page, pageSize: 25 })}`, "GET"),
   household: (id: string) => authed<HouseholdDetail>(`/admin/households/${id}`, "GET"),

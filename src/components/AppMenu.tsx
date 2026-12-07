@@ -32,6 +32,11 @@ const kitchenLinks: MenuLink[] = [
   { to: "/nutricao", id: "nutrition", icon: "M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6z M8 12h2l2-3 2 5 2-2" },
 ];
 
+/**
+ * O catálogo de artigos só aparece a quem tem a flag de visualizador
+ * (DomiOS_Plano_Legal_Publico.md, secção 2.2). Esconder a entrada é requisito, não cosmética: sem a flag a
+ * Api responde 403. Os preços, as promoções e as lojas ficam para todos.
+ */
 const priceLinks: MenuLink[] = [
   { to: "/produtos", id: "products", icon: "M3 7 12 3l9 4v10l-9 4-9-4z M3 7l9 4 9-4m-9 4v10" },
   { to: "/promocoes", id: "promotions", icon: "M3 4h8l10 10-7 7L3 10z M7 8h.01" },
@@ -99,7 +104,7 @@ export function AppRail({ brand }: { brand: ReactNode }) {
       <p className="rail-tagline">{t.common.tagline}</p>
       <nav className="rail-nav" aria-label={t.shell.mainNav}>
         <RailGroup links={[...mainLinks, ...kitchenLinks.slice(0, 3)]} />
-        <RailGroup links={[kitchenLinks[3], ...priceLinks, ...accountLinks]} />
+        <RailGroup links={[kitchenLinks[3], ...visiblePriceLinks(session?.isCatalogViewer === true), ...accountLinks]} />
       </nav>
       {session && (
         <NavLink to="/conta" className="rail-user">
@@ -111,14 +116,21 @@ export function AppRail({ brand }: { brand: ReactNode }) {
   );
 }
 
+/** Os preços que este utilizador pode ver: sem a flag, o catálogo de artigos sai da lista. */
+function visiblePriceLinks(isCatalogViewer: boolean): MenuLink[] {
+  return isCatalogViewer ? priceLinks : priceLinks.filter((link) => link.id !== "products");
+}
+
 /** Os destinos que vão na barra de baixo do telemóvel: o dia a dia e Cozinhar. */
 const tabLinks: MenuLink[] = [...mainLinks, kitchenLinks[0]];
 
 /** Tudo o resto, no menu do topo do telemóvel. A casa e a conta vão no cimo da folha. */
-const topMenuGroups: { title: keyof Dict["shell"]["groups"]; links: MenuLink[] }[] = [
-  { title: "kitchen", links: kitchenLinks.slice(1) },
-  { title: "prices", links: priceLinks },
-];
+function topMenuGroups(isCatalogViewer: boolean): { title: keyof Dict["shell"]["groups"]; links: MenuLink[] }[] {
+  return [
+    { title: "kitchen", links: kitchenLinks.slice(1) },
+    { title: "prices", links: visiblePriceLinks(isCatalogViewer) },
+  ];
+}
 
 /** Nome curto para a barra de baixo, quando o do menu não cabe. */
 function tabLabel(link: { label: string; tab?: string }): string {
@@ -195,7 +207,8 @@ export function AppTopMenu() {
     window.setTimeout(() => dialog.open && done(), 320);
   }, []);
 
-  const groupActive = topMenuGroups.some((group) => group.links.some((link) => pathname.startsWith(link.to)));
+  const groups = topMenuGroups(session?.isCatalogViewer === true);
+  const groupActive = groups.some((group) => group.links.some((link) => pathname.startsWith(link.to)));
   const active = groupActive || pathname.startsWith("/casa") || pathname.startsWith("/conta");
 
   return (
@@ -262,7 +275,7 @@ export function AppTopMenu() {
           </div>
 
           <nav aria-label={t.shell.menu}>
-            {topMenuGroups.map((group) => (
+            {groups.map((group) => (
               <section key={group.title} className="top-menu-group">
                 <h2 className="top-menu-group-title">{t.shell.groups[group.title]}</h2>
                 <div className="top-menu-links">

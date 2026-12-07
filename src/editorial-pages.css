@@ -1541,6 +1541,49 @@
   object-fit: contain;
 }
 
+/* A cadeia pelo nome, na cor da marca (sem logótipo). */
+.editorial .chain-logo.is-name {
+  width: auto;
+  max-width: 9rem;
+  height: auto;
+  min-height: 26px;
+  padding: 3px 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editorial .chain-logo-sm.is-name {
+  min-height: 20px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+/* Sem foto: a inicial do produto, discreta, no mesmo campo de papel. */
+.editorial .product-thumb.is-placeholder {
+  display: grid;
+  place-items: center;
+  color: #b9b09e;
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.editorial .article-photo-credit {
+  margin: 6px 0 0;
+  color: #6f6859;
+  font-size: 0.78rem;
+}
+
+.editorial .article-photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .editorial .chain-logo.is-initials {
   padding: 0;
   color: #fff;

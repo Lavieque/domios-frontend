@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { RequireAuth } from "./auth/RequireAuth";
+import { RequireCatalogViewer } from "./auth/RequireCatalogViewer";
 import { useSession } from "./auth/useSession";
 import { AppRail, AppTabBar } from "./components/AppMenu";
 import { EditorialBar } from "./components/EditorialBar";
@@ -184,8 +185,11 @@ function App() {
           {/* Nada do DomiOS é visível sem sessão, catálogos incluídos. */}
           <Route element={<RequireAuth />}>
             <Route path="/" element={<OverviewPage />} />
-            <Route path="/produtos" element={<ProductsPage />} />
-            <Route path="/produtos/:id" element={<ProductDetailPage />} />
+            {/* O catálogo navegável é só de quem tem a flag; a Api responde 403 aos outros. */}
+            <Route element={<RequireCatalogViewer />}>
+              <Route path="/produtos" element={<ProductsPage />} />
+              <Route path="/produtos/:id" element={<ProductDetailPage />} />
+            </Route>
             <Route path="/promocoes" element={<PromotionsPage />} />
             <Route path="/receitas" element={<RecipesPage />} />
             <Route path="/receitas/:id" element={<RecipeDetailPage />} />
@@ -221,6 +225,7 @@ function App() {
       <footer className="app-footer">
         <span>{t.shell.footerTagline}</span>
         <span>{t.shell.footerPrices}</span>
+        <span>{t.shell.footerImages}</span>
       </footer>
       </div>
       {/* No telemóvel a navegação fica em baixo, ao alcance do polegar. */}

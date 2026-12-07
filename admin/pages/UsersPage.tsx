@@ -18,7 +18,10 @@ export function UsersPage({ selfId }: { selfId: string }) {
 
   return (
     <>
-      <PageHead title="Utilizadores" sub="Contas da plataforma. Desativar termina as sessões e impede novo login." />
+      <PageHead
+        title="Utilizadores"
+        sub="Contas da plataforma. Desativar termina as sessões e impede novo login. O acesso ao catálogo entra no token: dar só pega no próximo login da pessoa, retirar termina-lhe as sessões."
+      />
       <form className="search" onSubmit={submit} role="search">
         <input type="search" aria-label="Procurar por email" placeholder="Procurar por email…" value={draft} onChange={(e) => setDraft(e.target.value)} />
         <button type="submit" className="button-secondary">
@@ -66,6 +69,10 @@ function UserRow({ user: u, isSelf, onChanged }: { user: AdminUser; isSelf: bool
         {u.isPlatformAdmin && <span className="pill pill-navy">Administrador</span>}
         <span className={`pill ${u.emailVerified ? "pill-good" : "pill-muted"}`}>{u.emailVerified ? "Email confirmado" : "Email por confirmar"}</span>
         {u.isDisabled && <span className="pill pill-danger">Desativado</span>}
+        {/* Um administrador vê o catálogo por implicação, sem precisar da flag (CatalogViewer.IsViewer). */}
+        <span className={`pill ${u.isCatalogViewer || u.isPlatformAdmin ? "pill-good" : "pill-muted"}`}>
+          {u.isPlatformAdmin ? "Catálogo (administrador)" : u.isCatalogViewer ? "Vê o catálogo" : "Sem catálogo"}
+        </span>
       </div>
       <div className="row-actions">
         <ConfirmAction label="Terminar sessões" confirmLabel="Terminar todas as sessões" onConfirm={act(() => admin.revokeSessions(u.id))} />
@@ -74,6 +81,22 @@ function UserRow({ user: u, isSelf, onChanged }: { user: AdminUser; isSelf: bool
         ) : (
           <ConfirmAction label="Desativar" confirmLabel="Desativar conta" tone="danger" disabled={isSelf} onConfirm={act(() => admin.disable(u.id))} />
         )}
+        {/* Nada a dar nem a retirar a um administrador: já vê o catálogo por ser administrador. */}
+        {!u.isPlatformAdmin &&
+          (u.isCatalogViewer ? (
+            <ConfirmAction
+              label="Retirar catálogo"
+              confirmLabel="Retirar o acesso ao catálogo"
+              tone="danger"
+              onConfirm={act(() => admin.setCatalogViewer(u.id, false))}
+            />
+          ) : (
+            <ConfirmAction
+              label="Dar catálogo"
+              confirmLabel="Dar acesso ao catálogo"
+              onConfirm={act(() => admin.setCatalogViewer(u.id, true))}
+            />
+          ))}
       </div>
     </li>
   );

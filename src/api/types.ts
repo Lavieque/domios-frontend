@@ -33,6 +33,17 @@ export const ProductStatus = {
 } as const;
 export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus];
 
+/** De onde vem a imagem de um produto (DomiOS_Plano_Imagens.md). O Open Food Facts exige a atribuição à vista. */
+export const ImageSource = {
+  None: 0,
+  Retailer: 1,
+  OpenFoodFacts: 2,
+  Own: 3,
+  Licensed: 4,
+  UserUpload: 5,
+} as const;
+export type ImageSource = (typeof ImageSource)[keyof typeof ImageSource];
+
 export const ProductSource = {
   Manual: 0,
   Scraper: 1,
@@ -76,6 +87,10 @@ export interface ProductDto {
   packageQuantity: number;
   packageUnit: MeasurementUnit;
   imageUrl: string | null;
+  imageSource?: ImageSource;
+  imageLicense?: string | null;
+  imageAttribution?: string | null;
+  imageSourcePage?: string | null;
   allergens: string[];
   nutritionFacts: NutritionFactsDto;
   status: ProductStatus;
@@ -275,7 +290,10 @@ export type ChainStatus = (typeof ChainStatus)[keyof typeof ChainStatus];
 export interface ChainDto {
   chainId: string;
   name: string;
+  /** A Api já não o envia (sempre null): a cadeia mostra-se pelo nome, na cor da marca. */
   logoUrl: string | null;
+  /** "#RRGGBB" */
+  brandColor?: string | null;
   status: ChainStatus;
 }
 

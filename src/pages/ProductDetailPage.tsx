@@ -8,6 +8,7 @@ import { addShoppingListItem } from "../api/shopping";
 import { getProductPurchases, type ProductPurchaseDto } from "../api/spending";
 import {
   MeasurementUnit,
+  ImageSource,
   ProductStatus,
   StoreOfferAvailability,
   type ProductDto,
@@ -105,6 +106,19 @@ export function ProductDetailPage() {
             <div className="article-photo">
               <img src={product.imageUrl} alt={product.name} />
             </div>
+          )}
+          {product.imageUrl && product.imageSource === ImageSource.OpenFoodFacts && (
+            <p className="article-photo-credit">
+              {tr().products.imageCredit}{" "}
+              {product.imageSourcePage ? (
+                <a href={product.imageSourcePage} target="_blank" rel="noopener noreferrer">
+                  {product.imageAttribution ?? "Open Food Facts"}
+                </a>
+              ) : (
+                (product.imageAttribution ?? "Open Food Facts")
+              )}
+              {product.imageLicense ? ` · ${product.imageLicense}` : ""}
+            </p>
           )}
 
           {product.status === ProductStatus.Active ? (

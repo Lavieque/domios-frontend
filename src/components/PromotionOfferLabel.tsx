@@ -28,7 +28,7 @@ export function PromotionOfferLabel({ offer }: { offer: CurrentPromotionDto; ind
       to={`/produtos/${offer.productId}`}
       className="product-row promotion-row"
       band={<VerdictBand tone={urgent ? "urgent" : "none"}>{daysLeftLabel(promotion.endsAt)}</VerdictBand>}
-      media={offer.imageUrl ? <ProductThumb src={offer.imageUrl} /> : undefined}
+      media={<ProductThumb src={offer.imageUrl} name={offer.productName} />}
     >
       <div className="label-name">{offer.productName}</div>
       <div className="label-meta">

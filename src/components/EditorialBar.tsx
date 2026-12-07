@@ -53,19 +53,22 @@ export function EditorialBar({
 
       <div className="bar-brand">{brand}</div>
 
-      <form className="bar-search" role="search" onSubmit={submit}>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
-          <path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-        <input
-          type="search"
-          aria-label={t.shell.searchProducts}
-          placeholder={phone ? t.shell.searchShort : t.shell.searchLong}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </form>
+      {/* Pesquisar o catálogo daqui é passear por ele: só com a flag (DomiOS_Plano_Legal_Publico.md, 2.4). */}
+      {session?.isCatalogViewer === true && (
+        <form className="bar-search" role="search" onSubmit={submit}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="2" />
+            <path d="m16 16 4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+          <input
+            type="search"
+            aria-label={t.shell.searchProducts}
+            placeholder={phone ? t.shell.searchShort : t.shell.searchLong}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </form>
+      )}
 
       <Link to="/casa" className="bar-house">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">

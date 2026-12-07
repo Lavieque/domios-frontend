@@ -20,6 +20,8 @@ export interface Session {
   refreshToken: string;
   refreshTokenExpiresAt: string;
   emailVerified: boolean;
+  /** Pode passear pelo catálogo e ver as fotos das lojas. Só esconde a interface; quem decide é a Api. */
+  isCatalogViewer: boolean;
 }
 
 export interface SessionStoreDeps {
@@ -164,6 +166,9 @@ function fromLoginResult(result: LoginResultDto, email: string): Session {
     refreshToken: result.refreshToken,
     refreshTokenExpiresAt: result.refreshTokenExpiresAt,
     emailVerified: result.emailVerified,
+    // Ser administrador implica ver o catálogo, como na Api (CatalogViewer.IsViewer): sem isto, um
+    // administrador sem a flag perdia a entrada do catálogo no menu embora a Api o deixasse entrar.
+    isCatalogViewer: result.isCatalogViewer === true || result.isPlatformAdmin === true,
   };
 }
 

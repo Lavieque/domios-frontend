@@ -19,6 +19,7 @@ export const products = {
   discontinued: "Descontinuado",
   readingHistory: "A ler histórico…",
   noBrand: "Sem marca",
+  imageCredit: "Imagem:",
   stores: (n: number) => ` · ${n} lojas`,
   seeDetail: "Ver detalhe de preços →",
   back: "Voltar",

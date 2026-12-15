@@ -1,9 +1,9 @@
 import { en } from "./en";
 import { pt } from "./pt";
-import { FEATURE_KEYS, LANGS, type Dict, type FeatureKey, type Lang } from "./types";
+import { FEATURE_KEYS, LANGS, LEGAL_KEYS, type Dict, type FeatureKey, type Lang, type LegalKey } from "./types";
 
-export { FEATURE_KEYS, LANGS };
-export type { Dict, FeatureKey, Lang };
+export { FEATURE_KEYS, LANGS, LEGAL_KEYS };
+export type { Dict, FeatureKey, Lang, LegalKey };
 
 export const dicts: Record<Lang, Dict> = { pt, en };
 
@@ -20,6 +20,7 @@ export type Route =
   | { kind: "feature"; key: FeatureKey }
   | { kind: "guide" }
   | { kind: "request" }
+  | { kind: "legal"; key: LegalKey }
   | { kind: "notFound" };
 
 export function langOf(pathname: string): Lang {
@@ -35,6 +36,11 @@ export function parseRoute(pathname: string): { lang: Lang; route: Route } {
   if (!first) return { lang, route: { kind: "home" } };
   if (first === seg.guide && !second) return { lang, route: { kind: "guide" } };
   if (first === seg.request && !second) return { lang, route: { kind: "request" } };
+  if (!second) {
+    // As páginas legais ficam na raiz da língua: /termos, /en/terms.
+    const legal = LEGAL_KEYS.find((k) => dicts[lang].legal.pages[k].slug === first);
+    if (legal) return { lang, route: { kind: "legal", key: legal } };
+  }
   if (first === seg.features) {
     if (!second) return { lang, route: { kind: "features" } };
     const key = FEATURE_KEYS.find((k) => dicts[lang].features[k].slug === second);
@@ -57,6 +63,8 @@ export function pathFor(lang: Lang, route: Route): string {
       return `${base}/${seg.guide}`;
     case "request":
       return `${base}/${seg.request}`;
+    case "legal":
+      return `${base}/${dicts[lang].legal.pages[route.key].slug}`;
     case "notFound":
       return base || "/";
   }

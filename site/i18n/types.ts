@@ -22,6 +22,30 @@ export interface FeatureCopy {
   shotAlt: string;
 }
 
+/**
+ * As páginas legais, pela ordem do rodapé (DomiOS_Plano_Legal_Publico.md, fase 2). Vivem no site
+ * público, porque têm de estar à vista de quem ainda não tem conta.
+ */
+export const LEGAL_KEYS = ["terms", "privacy", "cookies", "removal", "about"] as const;
+export type LegalKey = (typeof LEGAL_KEYS)[number];
+
+export interface LegalSection {
+  /** Âncora da secção, igual nas duas línguas, para um link poder apontar para ela. */
+  id: string;
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+}
+
+export interface LegalCopy {
+  slug: string;
+  /** O nome curto, para o rodapé e o índice. */
+  navLabel: string;
+  title: string;
+  lede: string;
+  sections: LegalSection[];
+}
+
 export interface GuideStep {
   id: string;
   title: string;
@@ -142,5 +166,17 @@ export interface Dict {
     enter: string;
   };
   notFound: { title: string; text: string; home: string };
+  /**
+   * As páginas legais. `draftTitle`/`draftText` só aparecem enquanto houver um marcador `{{...}}`
+   * por preencher no texto: a página diz-se rascunho enquanto o for, e deixa de o dizer sozinha.
+   */
+  legal: {
+    navTitle: string;
+    updated: string;
+    onThisPage: string;
+    draftTitle: string;
+    draftText: string;
+    pages: Record<LegalKey, LegalCopy>;
+  };
   footer: { tagline: string; product: string; help: string; app: string; honest: string };
 }

@@ -2865,3 +2865,109 @@ button {
     display: none;
   }
 }
+
+/* ---------- Legal pages ---------- */
+
+.page-head-eyebrow {
+  margin-bottom: 0.6rem;
+  color: rgb(244 240 230 / 0.78);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  font-size: 0.92rem;
+}
+
+.legal-toc-title {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.legal-toc-title:first-child {
+  margin-top: 0;
+}
+
+.legal-toc ol,
+.legal-toc ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-toc a {
+  color: var(--ink-dim);
+  text-decoration: none;
+}
+
+.legal-toc a:hover,
+.legal-toc a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.legal-body {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 44rem;
+}
+
+.legal-body section {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.legal-body h2 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.legal-updated {
+  color: var(--ink-dim);
+  font-size: 0.9rem;
+}
+
+.legal-list {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 40rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+/* The draft warning: while a {{field}} is still in the text, the page says so before anything else. */
+.legal-draft {
+  padding: 1rem 1.2rem;
+  border-left: 4px solid #a3341f;
+  border-radius: var(--radius);
+  background: rgb(163 52 31 / 0.08);
+}
+
+.legal-draft strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 860px) {
+  .legal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-toc {
+    position: static;
+  }
+}

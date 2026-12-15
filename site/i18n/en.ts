@@ -1,3 +1,4 @@
+import { legalEn } from "./legal.en";
 import type { Dict } from "./types";
 
 export const en: Dict = {
@@ -427,6 +428,7 @@ export const en: Dict = {
     enter: "Log in to the app",
   },
   notFound: { title: "This page does not exist", text: "The address may be wrong, or the page has moved.", home: "Back to the start" },
+  legal: legalEn,
   footer: {
     tagline: "The household operating system for food.",
     product: "Product",

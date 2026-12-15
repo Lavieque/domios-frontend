@@ -3,11 +3,12 @@ import { Link, useLocation } from "react-router-dom";
 import { APP_LOGIN_URL, DEMO_URL } from "./config";
 import { ArrowIcon, MenuIcon } from "./components/Icons";
 import { makeContext, SiteProvider, useSite } from "./context";
-import { dicts, LANGS, pathFor, parseRoute, switchLanguage, type Lang, type Route } from "./i18n";
+import { dicts, LANGS, LEGAL_KEYS, pathFor, parseRoute, switchLanguage, type Lang, type Route } from "./i18n";
 import { FeaturePage } from "./pages/FeaturePage";
 import { FeaturesPage } from "./pages/FeaturesPage";
 import { GuidePage } from "./pages/GuidePage";
 import { HomePage } from "./pages/HomePage";
+import { LegalPage } from "./pages/LegalPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { RequestPage } from "./pages/RequestPage";
 import { useScrollMotion } from "./motion";
@@ -60,6 +61,8 @@ function renderRoute(route: Route) {
       return <GuidePage />;
     case "request":
       return <RequestPage />;
+    case "legal":
+      return <LegalPage legalKey={route.key} />;
     case "notFound":
       return <NotFoundPage />;
   }
@@ -78,6 +81,8 @@ function titleOf(route: Route, t: (typeof dicts)[Lang]): string {
       return `${t.guide.title} · ${name}`;
     case "request":
       return `${t.request.title} · ${name}`;
+    case "legal":
+      return `${t.legal.pages[route.key].title} · ${name}`;
     case "notFound":
       return `${t.notFound.title} · ${name}`;
   }
@@ -93,6 +98,8 @@ function descriptionOf(route: Route, t: (typeof dicts)[Lang]): string {
       return t.guide.lede;
     case "request":
       return t.request.lede;
+    case "legal":
+      return t.legal.pages[route.key].lede;
     default:
       return t.home.lede;
   }
@@ -234,6 +241,14 @@ function Footer() {
             {t.nav.enter}
             <ArrowIcon />
           </a>
+        </nav>
+        <nav aria-label={t.legal.navTitle}>
+          <h2>{t.legal.navTitle}</h2>
+          {LEGAL_KEYS.map((key) => (
+            <Link key={key} to={to({ kind: "legal", key })}>
+              {t.legal.pages[key].navLabel}
+            </Link>
+          ))}
         </nav>
         <p className="footer-honest">{t.footer.honest}</p>
       </div>

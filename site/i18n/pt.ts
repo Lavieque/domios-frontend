@@ -1,3 +1,4 @@
+import { legalPt } from "./legal.pt";
 import type { Dict } from "./types";
 
 export const pt: Dict = {
@@ -427,6 +428,7 @@ export const pt: Dict = {
     enter: "Entrar na app",
   },
   notFound: { title: "Esta página não existe", text: "O endereço pode estar errado, ou a página mudou de sítio.", home: "Voltar ao início" },
+  legal: legalPt,
   footer: {
     tagline: "O sistema operativo da casa para a comida.",
     product: "Produto",

@@ -6,6 +6,7 @@ import { CardsSkeleton } from "../components/CardsSkeleton";
 import { getCategories, getChains, searchCurrentPromotions } from "../api/client";
 import { CategoryScope, ChainStatus, type CategoryDto, type ChainDto, type CurrentPromotionDto } from "../api/types";
 import { GroceryOnlyToggle } from "../components/GroceryOnlyToggle";
+import { PriceNotice } from "../components/LegalNotices";
 import { Pagination } from "../components/Pagination";
 import { PromotionOfferLabel } from "../components/PromotionOfferLabel";
 import { usePageSize } from "../usePageSize";
@@ -271,6 +272,7 @@ export function PromotionsPage() {
         total={total ?? 0}
         onPageChange={(nextPage) => applyFilters({ page: nextPage })}
       />
+      <PriceNotice />
     </div>
   );
 }

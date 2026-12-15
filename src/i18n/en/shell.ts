@@ -35,6 +35,21 @@ export const shell: Dict["shell"] = {
   footerPrices: "Prices observed at the stores we follow",
   footerImages:
     "Brands and images belong to their owners. Some product images come from Open Food Facts (CC BY-SA 3.0).",
+  notices: {
+    prices: "Indicative prices, from the last collection. They may have changed and may differ at the till; totals and savings include estimates.",
+    allergens:
+      "Allergen warnings are an aid and can fail: always check the product's label. They replace neither medical nor nutrition advice — see the",
+    health: "Information to compare with, not a diagnosis. It replaces neither medical nor nutrition advice — see the",
+    termsLink: "Terms of service",
+  },
+  legal: {
+    label: "Legal",
+    terms: "Terms",
+    privacy: "Privacy",
+    cookies: "Cookies",
+    removal: "Content removal",
+    about: "About",
+  },
   mainNav: "Main",
   menu: "Menu",
   showRail: "Show side menu",
@@ -86,6 +101,10 @@ export const auth: Dict["auth"] = {
   inviteOnly:
     "DomiOS is invitation only. Request access and, once approved, you'll get an email with a link to create your account.",
   haveAccount: "Already have an account?",
+  acceptTerms: "By creating an account, you accept the",
+  acceptTermsAnd: "and the",
+  termsLink: "Terms of service",
+  privacyLink: "Privacy policy",
   inviteApproved: "Access approved. Use the email we sent the invite to.",
   repeatPassword: "Repeat password",
   duplicateEmail: "An account with this email already exists.",

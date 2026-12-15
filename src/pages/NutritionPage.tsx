@@ -1,4 +1,5 @@
 import { useLoad } from "../useLoad";
+import { HealthNotice } from "../components/LegalNotices";
 import { Link, useSearchParams } from "react-router-dom";
 import { getHousehold, type CallerHouseholdDto, type MemberDto } from "../api/households";
 import { getNutritionGoals, type MemberNutritionGoalsDto } from "../api/memberPreferences";
@@ -186,6 +187,7 @@ function Nutrition({ household }: { household: CallerHouseholdDto }) {
         </section>
         <section className="panel edge-photo edge-balanced">
           <h2>{tr().nutrition.mindful}</h2>
+          <HealthNotice allergens={false} />
           <p className="muted">
             {tr().nutrition.disclaimer}
             {summary && summary.uncoveredItemCount > 0 && (

@@ -1,5 +1,6 @@
 import { Busy } from "../components/Busy";
 import { PageSkeleton } from "../components/PageSkeleton";
+import { HealthNotice } from "../components/LegalNotices";
 import { useState } from "react";
 import { useLoad } from "../useLoad";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -448,6 +449,7 @@ function RecipeDetail({ id }: { id: string }) {
             </ol>
           )}
         </section>
+        <HealthNotice />
       </div>
     </div>
   );

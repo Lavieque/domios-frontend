@@ -10,8 +10,8 @@ import { PageSkeleton } from "./components/PageSkeleton";
 import { LoginPage } from "./pages/LoginPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { editorialScene, readRailCollapsed, writeRailCollapsed } from "./editorial";
-import { REQUEST_ACCESS_URL } from "./siteUrl";
-import { useT } from "./i18n";
+import { legalUrl, REQUEST_ACCESS_URL, type LegalPage } from "./siteUrl";
+import { useLanguage, useT } from "./i18n";
 import { GuestLanguageSwitch } from "./components/GuestLanguageSwitch";
 
 // Só no build de demonstração; nos outros builds este import nem entra no bundle.
@@ -87,8 +87,18 @@ function preloadPages() {
 /** Onde o próprio ecrã já trata do email por confirmar. */
 const PATHS_WITHOUT_VERIFICATION_NOTICE = ["/conta", "/verify-email"];
 
+/** O rodapé legal, pela ordem em que importa a quem chega: o que aceitou, o que tratamos, o resto. */
+const LEGAL_LINKS: [LegalPage, "terms" | "privacy" | "cookies" | "removal" | "about"][] = [
+  ["terms", "terms"],
+  ["privacy", "privacy"],
+  ["cookies", "cookies"],
+  ["removal", "removal"],
+  ["about", "about"],
+];
+
 function App() {
   const t = useT();
+  const lang = useLanguage();
   const session = useSession();
   const { pathname } = useLocation();
   const showVerificationNotice =
@@ -226,6 +236,13 @@ function App() {
         <span>{t.shell.footerTagline}</span>
         <span>{t.shell.footerPrices}</span>
         <span>{t.shell.footerImages}</span>
+        <nav className="app-footer-legal" aria-label={t.shell.legal.label}>
+          {LEGAL_LINKS.map(([page, label]) => (
+            <a key={page} href={legalUrl(page, lang)} target="_blank" rel="noreferrer">
+              {t.shell.legal[label]}
+            </a>
+          ))}
+        </nav>
       </footer>
       </div>
       {/* No telemóvel a navegação fica em baixo, ao alcance do polegar. */}

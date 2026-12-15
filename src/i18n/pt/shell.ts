@@ -33,6 +33,24 @@ export const shell = {
   footerPrices: "Preços observados nas lojas acompanhadas",
   footerImages:
     "Marcas e imagens pertencem aos seus titulares. Algumas imagens de produtos vêm do Open Food Facts (CC BY-SA 3.0).",
+  // Rodapé legal: as páginas vivem no site público (DomiOS_Plano_Legal_Publico.md, fase 2).
+  // Avisos obrigatórios junto ao número (fase 2, pontos 7 e 8).
+  notices: {
+    prices: "Preços indicativos, da última recolha. Podem ter mudado e diferir na caixa; totais e poupanças incluem estimativas.",
+    allergens:
+      "Os avisos de alergénios são um auxílio e podem falhar: confirma sempre o rótulo do produto. Não substituem conselho médico nem de nutrição — ver os",
+    health:
+      "Informação para comparar, não um diagnóstico. Não substitui conselho médico nem de nutrição — ver os",
+    termsLink: "Termos de serviço",
+  },
+  legal: {
+    label: "Legal",
+    terms: "Termos",
+    privacy: "Privacidade",
+    cookies: "Cookies",
+    removal: "Remoção de conteúdo",
+    about: "Sobre",
+  },
   mainNav: "Principal",
   menu: "Menu",
   showRail: "Mostrar menu lateral",
@@ -84,6 +102,11 @@ export const auth = {
   inviteOnly:
     "O DomiOS está aberto só a quem tem convite. Pede acesso e, quando for aprovado, recebes um email com o link para criares a conta.",
   haveAccount: "Já tens conta?",
+  // Mostrado ao lado do botão de criar conta: aceitar os termos é um ato, e tem de se ver o que se aceita.
+  acceptTerms: "Ao criar a conta, aceitas os",
+  acceptTermsAnd: "e a",
+  termsLink: "Termos de serviço",
+  privacyLink: "Política de privacidade",
   inviteApproved: "Acesso aprovado. Usa o email para onde enviámos o convite.",
   repeatPassword: "Repetir password",
   duplicateEmail: "Já existe uma conta com este email.",

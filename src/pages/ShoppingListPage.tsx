@@ -1,4 +1,5 @@
 import { Busy } from "../components/Busy";
+import { PriceNotice } from "../components/LegalNotices";
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import type { CallerHouseholdDto } from "../api/households";
@@ -1384,6 +1385,7 @@ function Comparison({
           {comparison.travel?.status === "Included" && tr().shoppingList.travelNote(money.format(comparison.travel.costPerKm))}
         </p>
       )}
+      {anyPrice && <PriceNotice />}
     </div>
   );
 }

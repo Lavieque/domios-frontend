@@ -2613,3 +2613,48 @@
   flex: 1 1 100%;
   white-space: normal;
 }
+
+/* ---------- Avisos legais (DomiOS_Plano_Legal_Publico.md, fase 2) ---------- */
+
+/* O rodapé legal: as páginas vivem no site público, por isso são links para fora. */
+.editorial .app-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.editorial .app-footer-legal a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* Preços e saúde: junto ao número, não no rodapé. */
+.legal-notice {
+  max-width: 44rem;
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.form-legal {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+}
+
+/* O consentimento explícito para dados de saúde: a lista só aparece depois dele. */
+.consent-block {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin: 0.75rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid #805317;
+  border-radius: 10px;
+  background: rgb(128 83 23 / 0.08);
+  font-size: 0.9rem;
+}
+
+.consent-date {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}

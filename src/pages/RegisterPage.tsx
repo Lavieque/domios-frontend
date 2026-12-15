@@ -8,12 +8,13 @@ import { describeError } from "../auth/errors";
 import { AuthSheet } from "../components/AuthSheet";
 import { inviteFromHash } from "../auth/links";
 import { useSession } from "../auth/useSession";
-import { REQUEST_ACCESS_URL } from "../siteUrl";
-import { getLanguage, useT } from "../i18n";
+import { legalUrl, REQUEST_ACCESS_URL } from "../siteUrl";
+import { getLanguage, useLanguage, useT } from "../i18n";
 
 
 export function RegisterPage() {
   const t = useT();
+  const lang = useLanguage();
   const WEAK_PASSWORD = t.auth.weakPassword(PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH);
   const INVALID_INVITE = t.auth.invalidInvite;
   const session = useSession();
@@ -139,6 +140,17 @@ export function RegisterPage() {
         <button type="submit" className="button-primary" disabled={submitting}>
           {submitting ? <Busy>{t.auth.creatingAccount}</Busy> : t.auth.createAccount}
         </button>
+        <p className="muted form-legal">
+          {t.auth.acceptTerms}{" "}
+          <a href={legalUrl("terms", lang)} target="_blank" rel="noreferrer">
+            {t.auth.termsLink}
+          </a>{" "}
+          {t.auth.acceptTermsAnd}{" "}
+          <a href={legalUrl("privacy", lang)} target="_blank" rel="noreferrer">
+            {t.auth.privacyLink}
+          </a>
+          .
+        </p>
       </form>
 
       <p className="form-links">

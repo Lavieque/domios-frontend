@@ -268,6 +268,8 @@ export interface ShoppingItemPackagingDto {
   packageQuantity: number;
   packageUnit: MeasurementUnit;
   packageCount: number;
+  /** Sem dados para converter unidades em peso ou volume: é uma embalagem, por estimativa. */
+  isEstimate?: boolean;
 }
 
 export function getShoppingListPackaging(householdId: string, listId: string): Promise<{ items: ShoppingItemPackagingDto[] }> {

@@ -822,6 +822,7 @@ function ItemList({
           </span>
           {packaging?.get(item.shoppingListItemId) && (
             <span className="pill pill-accent2" title={packaging.get(item.shoppingListItemId)!.productName}>
+              {packaging.get(item.shoppingListItemId)!.isEstimate && `${tr().shoppingList.estimate} `}
               {tr().shoppingList.buyPackages(
                 packaging.get(item.shoppingListItemId)!.packageCount,
                 formatQuantity(packaging.get(item.shoppingListItemId)!.packageQuantity, packaging.get(item.shoppingListItemId)!.packageUnit),

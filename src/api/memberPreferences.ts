@@ -61,6 +61,36 @@ export function clearNutritionGoals(householdId: string, memberId: string): Prom
   return authedRequest<void>(`${memberPath(householdId, memberId)}/nutrition-goals`, { method: "DELETE" });
 }
 
+/**
+ * O consentimento explícito do membro para dados de saúde (alergias, intolerâncias e restrições
+ * alimentares). `consentAt` nulo = não dado, e então a Api recusa escrever esses dados com 403
+ * `health-data-consent-required`. `hasData` diz se há dados de saúde guardados agora, para se poder
+ * dizer ao membro o que é que retirar o consentimento apaga.
+ */
+export interface MemberHealthConsentDto {
+  memberId: string;
+  consentAt: string | null;
+  hasData: boolean;
+}
+
+export function getHealthConsent(householdId: string, memberId: string): Promise<MemberHealthConsentDto> {
+  return authedRequest<MemberHealthConsentDto>(`${memberPath(householdId, memberId)}/health-data-consent`);
+}
+
+export function grantHealthConsent(householdId: string, memberId: string): Promise<MemberHealthConsentDto> {
+  return authedRequest<MemberHealthConsentDto>(`${memberPath(householdId, memberId)}/health-data-consent`, {
+    method: "PUT",
+    body: {},
+  });
+}
+
+/** Retira o consentimento e apaga o que ele cobria: restrições alimentares e alimentos a evitar. */
+export function withdrawHealthConsent(householdId: string, memberId: string): Promise<MemberHealthConsentDto> {
+  return authedRequest<MemberHealthConsentDto>(`${memberPath(householdId, memberId)}/health-data-consent`, {
+    method: "DELETE",
+  });
+}
+
 export function getAvoidedIngredients(householdId: string, memberId: string): Promise<MemberAvoidedIngredientsDto> {
   return authedRequest<MemberAvoidedIngredientsDto>(`${memberPath(householdId, memberId)}/avoided-ingredients`);
 }

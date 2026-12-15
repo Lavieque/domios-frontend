@@ -6,13 +6,19 @@ import type { MemberDto } from "../api/households";
 import {
   clearNutritionGoals,
   getAvoidedIngredients,
+  getHealthConsent,
   getNutritionGoals,
+  grantHealthConsent,
   removeAvoidedIngredient,
   setAvoidedIngredient,
   setNutritionGoals,
+  withdrawHealthConsent,
   type AvoidedIngredientDto,
   type AvoidSeverity,
+  type MemberHealthConsentDto,
 } from "../api/memberPreferences";
+import { healthDataPrivacyUrl } from "../siteUrl";
+import { getLanguage } from "../i18n/language";
 import { describeError } from "../auth/errors";
 import { GOAL_FIELDS, goalValuesFrom, parseGoalValues, type GoalValues } from "../household/goalsForm";
 import { localeOf } from "../i18n/format";
@@ -23,6 +29,7 @@ const PREFERENCE_ERRORS = localized((t) => ({
   "invalid-argument": t.prefs.errors.invalid,
   "invariant-violation": t.prefs.errors.full,
   "not-found": t.prefs.errors.notFound,
+  "health-data-consent-required": t.prefs.consent.required,
 }));
 
 interface PanelProps {
@@ -38,13 +45,18 @@ const severityLabels = localized<Record<AvoidSeverity, string>>((t) => t.prefs.s
 /** A lista de alimentos que o membro escolheu evitar ou limitar. É dele: não é um conselho médico. */
 export function AvoidedIngredientsPanel({ householdId, member, canEdit, onClose }: PanelProps) {
   const [items, setItems] = useState<AvoidedIngredientDto[] | null>(null);
+  const [consent, setConsent] = useState<MemberHealthConsentDto | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    getAvoidedIngredients(householdId, member.memberId)
-      .then((result) => !cancelled && setItems(result.items))
+    Promise.all([getHealthConsent(householdId, member.memberId), getAvoidedIngredients(householdId, member.memberId)])
+      .then(([health, result]) => {
+        if (cancelled) return;
+        setConsent(health);
+        setItems(result.items);
+      })
       .catch((err: unknown) => !cancelled && setError(describeError(err, PREFERENCE_ERRORS)));
     return () => {
       cancelled = true;
@@ -71,16 +83,52 @@ export function AvoidedIngredientsPanel({ householdId, member, canEdit, onClose 
     });
   }
 
+  /** Dar ou retirar o consentimento. Retirar apaga a lista, por isso pergunta primeiro. */
+  async function handleConsent(grant: boolean) {
+    if (!grant && !window.confirm(tr().prefs.consent.confirmWithdraw)) return;
+    setError(null);
+    setBusyId("consent");
+    try {
+      const next = grant
+        ? await grantHealthConsent(householdId, member.memberId)
+        : await withdrawHealthConsent(householdId, member.memberId);
+      setConsent(next);
+      if (!grant) setItems([]);
+    } catch (err) {
+      setError(describeError(err, PREFERENCE_ERRORS));
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  const granted = consent?.consentAt != null;
+
   return (
     <section className="member-panel preference-panel" aria-label={tr().prefs.avoidedOf(member.name)}>
       <p className="muted preference-note">
         {tr().prefs.avoidedNote(member.name)}
       </p>
 
-      {items === null && !error && <p className="muted loading">{tr().common.loading}</p>}
-      {items !== null && items.length === 0 && <p className="muted">{tr().prefs.emptyList}</p>}
+      {consent !== null && !granted && (
+        <div className="consent-block" role="note">
+          <strong>{tr().prefs.consent.title}</strong>
+          <p>{tr().prefs.consent.text}</p>
+          <a href={healthDataPrivacyUrl(getLanguage())} target="_blank" rel="noreferrer">
+            {tr().prefs.consent.privacy}
+          </a>
+          {canEdit && (
+            <button type="button" className="button" disabled={busyId === "consent"} onClick={() => handleConsent(true)}>
+              {tr().prefs.consent.grant}
+            </button>
+          )}
+        </div>
+      )}
 
-      {items !== null && items.length > 0 && (
+      {items === null && !error && <p className="muted loading">{tr().common.loading}</p>}
+      {granted && items !== null && items.length === 0 && <p className="muted">{tr().prefs.emptyList}</p>}
+      {!granted && consent !== null && <p className="muted">{tr().prefs.consent.blocked}</p>}
+
+      {granted && items !== null && items.length > 0 && (
         <ul className="avoided-list">
           {items.map((item) => (
             <li key={item.ingredientId} className="avoided-row">
@@ -104,7 +152,7 @@ export function AvoidedIngredientsPanel({ householdId, member, canEdit, onClose 
         </ul>
       )}
 
-      {canEdit && items !== null && (
+      {canEdit && granted && items !== null && (
         <AddAvoidedForm
           householdId={householdId}
           memberId={member.memberId}
@@ -119,10 +167,25 @@ export function AvoidedIngredientsPanel({ householdId, member, canEdit, onClose 
         </p>
       )}
       <div className="button-row">
+        {granted && canEdit && (
+          <button
+            type="button"
+            className="button-secondary"
+            disabled={busyId === "consent"}
+            onClick={() => handleConsent(false)}
+          >
+            {consent?.hasData ? tr().prefs.consent.withdrawWithData : tr().prefs.consent.withdraw}
+          </button>
+        )}
         <button type="button" className="button-secondary" onClick={onClose}>
           {tr().common.close}
         </button>
       </div>
+      {granted && consent?.consentAt && (
+        <p className="muted consent-date">
+          {tr().prefs.consent.granted(new Date(consent.consentAt).toLocaleDateString(localeOf()))}
+        </p>
+      )}
     </section>
   );
 }

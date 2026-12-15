@@ -427,7 +427,9 @@ function RecipeDetail({ id }: { id: string }) {
             {steps.length > 0 && <span className="muted">{tr().recipe.steps(steps.length)}</span>}
           </div>
           {steps.length === 0 ? (
-            <p className="muted">{tr().recipe.noSteps}</p>
+            <p className="muted">
+              {recipe.instructionsAvailable === false ? tr().recipe.instructionsWithheld : tr().recipe.noSteps}
+            </p>
           ) : (
             <ol className="step-list">
               {steps.map((step) => (

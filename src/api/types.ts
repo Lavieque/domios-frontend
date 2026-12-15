@@ -484,7 +484,16 @@ export interface RecipeDto {
   classificationSource: ClassificationSource | null;
   ingredients: RecipeIngredientDto[];
   steps: RecipeStepDto[];
+  /**
+   * De onde vem o texto do método (DomiOS_Plano_Legal_Publico.md, fase 3). `instructionsAvailable`
+   * falso: a Api não mostra os passos desta receita a este chamador, e `steps` vem vazio de propósito.
+   * Os ingredientes, as quantidades e os tempos vêm sempre.
+   */
+  instructionsSource?: InstructionsSource;
+  instructionsAvailable?: boolean;
 }
+
+export type InstructionsSource = "Imported" | "CleanRoom" | "Own" | "UserSubmitted";
 
 export interface DomainEventLogEntryDto {
   eventId: string;

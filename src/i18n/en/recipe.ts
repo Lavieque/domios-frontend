@@ -34,4 +34,6 @@ export const recipe: Dict["recipe"] = {
   method: "Method",
   steps: (n) => (n === 1 ? "1 step" : `${n} steps`),
   noSteps: "No steps recorded.",
+  instructionsWithheld:
+    "This recipe's method was written by the original source and is not shown here. The ingredients, quantities and times are factual information and stay.",
 };

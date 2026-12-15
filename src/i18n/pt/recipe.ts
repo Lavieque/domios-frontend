@@ -35,4 +35,8 @@ export const recipe = {
   method: "Preparação",
   steps: (n: number): string => (n === 1 ? "1 passo" : `${n} passos`),
   noSteps: "Sem passos registados.",
+  // O método desta receita veio da página de onde foi importada, e não o mostramos enquanto não for
+  // reescrito (DomiOS_Plano_Legal_Publico.md, fase 3). Os ingredientes e os tempos continuam à vista.
+  instructionsWithheld:
+    "O método desta receita foi escrito pela fonte original e não é mostrado aqui. Os ingredientes, as quantidades e os tempos são informação factual e ficam.",
 };

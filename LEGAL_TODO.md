@@ -36,8 +36,8 @@ Os dois endereços são alias da caixa geral do autor. Decisões tomadas ao escr
 
 ## Por fazer
 
-1. **Confirmar que os dois alias chegam a alguém.** Mandar um email para `apoio@domios.pt` e outro
-   para `privacidade@domios.pt`, de fora, e confirmar que chegam.
+1. ~~**Confirmar que os dois alias chegam a alguém.**~~ **Feito a 2026-12-16:** os dois recebem e
+   respondem.
 2. **Responder sempre pelo alias, nunca pela caixa geral.** Caso contrário o titular dos dados fica
    com o endereço pessoal do responsável e passa a escrever para lá.
 3. **Filtro ou etiqueta por alias na caixa geral.** O prazo é por pedido, não por caixa: um mês para
